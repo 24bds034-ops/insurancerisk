@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Insurance Estimate</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark">IR</span>
+          <h1>Estimated Outcome <span id="model-info" class="info-icon" title="Model details">ⓘ</span></h1>
+        </div>
+        <p class="subtitle">Review your predicted charges and risk level. Adjust inputs on the previous page to explore different scenarios.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card premium-card">
+        <div class="actions" style="justify-content: space-between;">
+          <a class="btn btn-secondary" href="/">← Back</a>
+          <button id="btn-clear" class="btn btn-secondary">Clear Results</button>
+        </div>
+        <div class="result-grid" style="margin-top:0.75rem">
+          <div>
+            <p><strong>Risk Category</strong><br/><span id="risk-category" class="result-value">—</span></p>
+            <div class="soft-sep"></div>
+            <p><strong>Risk Score</strong><br/><span id="risk-score" class="result-value">—</span></p>
+            <div class="soft-sep"></div>
+            <p><strong>Predicted Charges</strong><br/><span id="predicted-charge" class="result-value">—</span></p>
+          </div>
+          <div>
+            <p id="explanation" class="explanation">—</p>
+          </div>
+        </div>
+        <div id="summary-box" class="summary-box">
+          <h3 class="section-title">What This Means</h3>
+          <p id="summary-text" class="summary-text">—</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Future Risk Projection (Age)</h2>
+        <div class="viz">
+          <svg id="viz-age" width="600" height="220" role="img" aria-label="Age projection chart"></svg>
+        </div>
+      </section>
+
+
+      <section class="card">
+        <h2 class="card-title">Personalized Recommendations</h2>
+        <ul id="recommendations" class="recommendations"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Uncertainty / Confidence</h2>
+        <p id="uncertainty-range" class="muted">—</p>
+      </section>
+
+
+      <section class="card">
+        <h2 class="card-title">Scenario Shortcuts</h2>
+        <div class="actions">
+          <button id="btn-scenario-nonsmoker" class="btn">If You Quit Smoking</button>
+          <button id="btn-scenario-bmi22" class="btn btn-secondary">If BMI = 22</button>
+        </div>
+        <div id="scenario-results" class="scenario-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">Insurance Risk Predictor</div>
+        <div class="footer-right muted">Predictions are based on actual insurance records · Not an official quote</div>
+      </div>
+    </footer>
+
+    <script src="/static/result.js"></script>
+  </body>
+  </html>

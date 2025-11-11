@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Insurance Risk Predictor</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark">IR</span>
+          <h1>Insurance Risk & Charges Estimator</h1>
+        </div>
+        <p class="subtitle">Quickly estimate annual charges and risk level. Learn how inputs shape predictions and plan ahead with future projections.</p>
+      </div>
+    </header>
+
+    <main class="container page-grid">
+      <section class="card form-card">
+        <h2 class="card-title">Your Details</h2>
+        <form id="risk-form">
+          <div class="grid">
+          <div class="field-card"><label>
+            Age
+            <input aria-label="Age" placeholder="e.g., 35" type="number" name="age" min="0" max="120" step="1" required />
+            <small class="field-help">Years old; typical range 18–90.</small>
+          </label></div>
+          <div class="field-card"><label>
+            Sex
+            <select name="sex" required>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+            <small class="field-help">Used as a statistical factor from dataset.</small>
+          </label></div>
+          <div class="field-card"><label>
+            BMI
+            <input aria-label="BMI" placeholder="e.g., 27.5" type="number" name="bmi" min="10" max="60" step="0.1" required />
+            <small class="field-help">Body mass index; 18.5–24.9 is normal.</small>
+          </label></div>
+          <div class="field-card"><label>
+            Children
+            <input aria-label="Children" placeholder="e.g., 2" type="number" name="children" min="0" max="10" step="1" required />
+            <small class="field-help">Number of dependents covered.</small>
+          </label></div>
+          <div class="field-card"><label>
+            Smoker
+            <select name="smoker" required>
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+            <small class="field-help">Smoking status strongly impacts charges.</small>
+          </label></div>
+          <div class="field-card"><label>
+            Region
+            <select name="region">
+              <option value="northwest">Northwest</option>
+              <option value="northeast">Northeast</option>
+              <option value="southwest">Southwest</option>
+              <option value="southeast">Southeast</option>
+            </select>
+            <small class="field-help">Geographic pricing differences from dataset.</small>
+          </label></div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn" id="btn-predict">Predict Risk</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset">Reset</button>
+            <span id="loading" class="loading hidden">Predicting…</span>
+          </div>
+        </form>
+      </section>
+
+      <details class="card info-card" style="opacity:0.95">
+        <summary><strong>Learn more (optional)</strong></summary>
+        <div style="margin-top:0.5rem">
+          <h2 class="card-title">How It Works</h2>
+          <p class="explanation">This tool estimates yearly insurance charges using patterns learned from data. You enter a few basic details; the model predicts an amount and a simple risk level.</p>
+          <h3 class="card-subtitle">What affects results?</h3>
+          <ul class="info-list">
+            <li>Age: Older age often increases costs.</li>
+            <li>BMI: Higher BMI can raise expected charges.</li>
+            <li>Smoking: Smoking strongly increases expected charges.</li>
+            <li>Region: Prices vary by region in the dataset.</li>
+            <li>Sex and children: Smaller effects based on the data.</li>
+          </ul>
+          <div class="callout">
+            <p><strong>Note:</strong> Predictions are based on actual insurance records. They are not official quotes.</p>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

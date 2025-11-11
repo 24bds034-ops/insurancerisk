@@ -1,0 +1,29 @@
+{
+  "region_map": {
+    "northwest": 0,
+    "northeast": 1,
+    "southwest": 2,
+    "southeast": 3
+  },
+  "sex_map": {
+    "female": 0,
+    "male": 1
+  },
+  "feature_order": [
+    "age",
+    "sex",
+    "bmi",
+    "children",
+    "smoker",
+    "region"
+  ],
+  "risk_thresholds": {
+    "p25": 18279.660000000003,
+    "p50": 22118.980000000003,
+    "p75": 27541.5475
+  },
+  "metrics": {
+    "r2": 0.9577018154500633,
+    "rmse": 2206.0235719306606
+  }
+}
